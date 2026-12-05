@@ -1,14 +1,14 @@
 # 🎮 "Find the Differences" Game
 
-This project is a simple Find the Differences puzzle game in which the player compares two nearly identical images and clicks on the areas where they differ. It was created as a learning exercise to practice Python, Tkinter, threading and Pygame, and version 1.0 is also available as a Windows installer (.msi). The game is designed to improve observation and attention to detail. 💡
+This project is a simple Find the Differences puzzle game in which the player compares two nearly identical images and clicks on the areas where they differ. It was created as a learning exercise to practice Python, Tkinter, threading and Pygame, and version 1.0 is also available as a Windows installer (.msi). The game is designed to improve observation and attention to detail. 
 
-Version 1.0 – 20.11.2026 (created 18.07.2026, extended 14.10.2026)
+Version 1.0 – 20.11.2026 (created 18.07.2026, extended 14.10.2026, extended 20.11.2026)
 Technologies: Python 3.13
 
 Modules: os, sys, threading, queue, tkinter, pygame, pillow (grid script only)
 
 
-## 🎮 Game Preview – version 1.0
+## Game Preview – version 1.0
 
 <p align="center">
   <img src="docs/intro.png" width="600"><br>
@@ -28,7 +28,7 @@ Modules: os, sys, threading, queue, tkinter, pygame, pillow (grid script only)
 </p>
 
 
-⚙️ 1. How to Run?
+### 1. How to Run?
 
 🔹 Windows installer
 Download `FindTheDifferences.msi` from [Releases → v1.0](https://github.com/kamila-dudzinska/Game---Find-Differences/releases/tag/v1.0) and run it. The game is installed with a shortcut in the Start menu and on the desktop. Windows may show a SmartScreen warning because the installer is not signed: click "More info" → "Run anyway".
@@ -50,7 +50,7 @@ python diff_old.py
 You can also open `diff_old.py` in your IDE (e.g. Spyder, VS Code, PyCharm) and run it from there.
 
 
-🕹️ 2. Game Rules
+### 2. Game Rules
 Compare the two images displayed side by side.
 Click on the locations where you spot differences.
 After finding all differences, you get an artifact and go to the next level.
@@ -58,7 +58,7 @@ There are 3 levels and 3 artifacts to collect: 🟢 green amulet, 🧭 medallion
 Before each level you see a short description of the picture, and the time counts from your first click.
 
 
-🧱 3. Project Structure
+### 3. Project Structure
 ```
 Game/
 │
@@ -74,7 +74,7 @@ Game/
 ```
 
 
-🔍 4.A Lessons Learned
+### 4.A Lessons Learned
 
 During the development of this project, I learned several key concepts:
 
@@ -84,12 +84,12 @@ During the development of this project, I learned several key concepts:
 
 * Threading – The end-of-level window runs in a separate thread and talks to the game through `queue.Queue` and `threading.Event`, so the game window never freezes.
 
-* Debugging and exporting to .exe – After several attempts with PyInstaller, I successfully packaged the game into an executable file and resolved issues related to resources and file paths (first version of the game).
+* Debugging and exporting to .exe – After many attempts with PyInstaller, I successfully packaged the game into an executable file and resolved issues related to resources and file paths (first version of the game).
 
 * Working in Spyder – Spyder keeps its own hidden Tk window, so `mainloop()` has to be closed with `window.quit()`, and fonts created in threads need `root=window`.
 
 
-🧩 4.B Improvements Implemented
+### 4.B Improvements Implemented
 
 While working on the project, I focused on improving the game's functionality and maintainability:
 
@@ -114,23 +114,22 @@ While working on the project, I focused on improving the game's functionality an
   * Windows installer (.msi) built with PyInstaller and WiX Toolset.
 
 
-🔄 Change of Concept
+### Change of Concept
 
 While working on the project I came up with a new idea for the visual side of the game. The first plan used colourful cartoon icons as rewards. As the levels grew, I decided that a travel and treasure-hunting theme fits the pictures better: an explorer's desk with a map, and an artifact to collect for each level.
 
 Because of that I removed the graphics that no longer matched the new concept. It was a deliberate design decision: I wanted to finish a complete and consistent version 1.0.
 
 
-🧩 5. Future Development
+### 5. Future Development
 
 In my free time, I plan to:
 
 * Add more levels with new image pairs.
-* Save the best time to a file.
 * Add a "Hint" button.
 
 
-💡 6. What Does This Project Demonstrate?
+### 6. What Does This Project Demonstrate?
 
 This project is a great example of combining:
 
@@ -143,9 +142,11 @@ This project is a great example of combining:
 
 
 
-## 🎵 Credits
+### 🎵 Credits
 
 Music: "Travel" by [AtlasAudio](https://pixabay.com/users/atlasaudio-54514918/) from [Pixabay](https://pixabay.com/music/) (track ID 576658), used under the [Pixabay Content License](https://pixabay.com/service/license/).
+
+Inspiration: This project was inspired by Mariusz Krzysiak's course [“Nauka Pythona poprzez tworzenie gier w Pygame Zero”](https://www.udemy.com/course/nauka-pythona-poprzez-tworzenie-gier-w-pygame-zero/) (Learning Python by building games in Pygame Zero). I came back to it in 2026 and used what I learned about Tkinter in this game and in my SAP Ariba data generator.
 
 <hr style="border:3px solid #AEC6CF;">
 
@@ -163,21 +164,21 @@ Music: "Travel" by [AtlasAudio](https://pixabay.com/users/atlasaudio-54514918/) 
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------
 
-# 🎮 Gra „Znajdź różnice” – wersja 1.0
+## 🎮 Gra „Znajdź różnice” – wersja 1.0
 
 
 Projekt to prosta gra logiczna typu „znajdź różnice”, w której gracz porównuje dwa niemal identyczne obrazy i wskazuje miejsca, w których obrazki różnią się od siebie.
 Powstała jako ćwiczenie w nauce Pythona, Tkintera, wątków (threading) i Pygame, a wersja 1.0 jest też dostępna jako instalator Windows (.msi). Gra ma na celu rozwijanie spostrzegawczości. 💡
 
 
-Wersja 1.0 – 20.11.2026 (powstała 18.07.2026, rozszerzona 14.10.2026)
+Wersja 1.0 – 20.11.2026 (powstała 18.07.2026, rozszerzona 14.10.2026 & 20.11.2026)
 
 Technologie: Python 3.13
 
 Moduły: os, sys, threading, queue, tkinter, pygame, pillow (tylko skrypt siatki)
 
 
-## 🎮 Podgląd gry
+### 🎮 Podgląd gry
 
 <p align="center">
   <img src="docs/intro.png" width="600"><br>
@@ -197,7 +198,7 @@ Moduły: os, sys, threading, queue, tkinter, pygame, pillow (tylko skrypt siatki
 </p>
 
 
-⚙️ 1. Jak uruchomić?
+### 1. Jak uruchomić?
 
 🔹 Instalator Windows
 Pobierz `FindTheDifferences.msi` z [Releases → v1.0](https://github.com/kamila-dudzinska/Game---Find-Differences/releases/tag/v1.0) i uruchom go. Gra zainstaluje się ze skrótem w menu Start i na pulpicie. Windows może pokazać ostrzeżenie SmartScreen, bo instalator nie jest podpisany: kliknij „Więcej informacji” → „Uruchom mimo to”.
@@ -220,9 +221,7 @@ python diff_old.py
 Możesz też otworzyć `diff_old.py` w IDE (np. Spyder, VS Code, PyCharm) i uruchomić go stamtąd.
 
 
-
-
-🕹️ 2. Zasady gry
+### 2. Zasady gry
 Porównaj dwa obrazy obok siebie.
 
 Kliknij miejsca, w których zauważysz różnice.
@@ -238,7 +237,7 @@ Przed każdym levelem zobaczysz krótki opis zdjęcia, a czas liczy się od pier
 
 
 
-🧱 3. Struktura projektu
+### 3. Struktura projektu
 
 ```
 Game/
@@ -259,21 +258,21 @@ Game/
 
 
 
-🔍 4.A Lessons learned:
+### 4.A Czego się nauczyłam?
 Podczas tworzenia projektu nauczyłam się kilku kluczowych rzeczy:
 
-* Dodanie skryptu z gridem — stworzyłam siatkę współrzędnych, która pomogła mi precyzyjnie określić parametry różnic na obrazach. Dzięki temu kliknięcia gracza są dokładnie weryfikowane.
+* Dodanie skryptu z gridem — stworzyłam siatkę współrzędnych- precyzyjne określenie parametry różnic na obrazach. Dzięki temu kliknięcia gracza są jeszcze bardziej weryfikowane.
 
-* Poznanie Tkintera — zrozumiałam, jak działa pętla zdarzeń, obsługa przycisków i Canvas.
+* Poznanie Tkintera — zrozumiałam, jak działa pętla zdarzeń, obsługa przycisków i Canvas. 
 
 * Threading — okno końca levelu działa w osobnym wątku i komunikuje się z grą przez `queue.Queue` i `threading.Event`, więc okno gry się nie zawiesza.
 
-* Debugowanie i eksport do .exe — po kilku próbach z pyinstaller udało się poprawnie zapisać grę jako plik wykonywalny, rozwiązując błędy z zasobami i ścieżkami (pierwsza wersja gry).
+* Debugowanie i eksport do .exe — po kilkunastu próbach z pyinstaller udało się poprawnie zapisać grę jako plik wykonywalny, rozwiązując błędy z zasobami i ścieżkami (pierwsza wersja gry). Problem ze scieżką do obrazka, ze wzgledu na znak '\' wyrzucało do głównego katalogu na dysku + problem z rozpakowaniem pliku, dlatego potem zostało dodane "katalog = getattr(sys, '_MEIPASS', ...)"
 
 * Praca w Spyderze — odkryłam, że Spyder trzyma własne, ukryte okno Tk, więc `mainloop()` trzeba zamykać przez `window.quit()`, a czcionki w wątkach potrzebują `root=window`.
 
 
-🧩 4.B Wprowadzone ulepszenia:
+### 4.B Wprowadzone ulepszenia:
 Podczas pracy nad projektem skupiłam się na poprawie funkcjonalności i działania gry:
 
 * Poprawiona struktura pętli: rysowanie ekranu i obsługa kolejki restart / następny level / exit działają w każdej klatce. Lista znalezionych różnic jest tworzona dynamicznie (`[False] * len(regiony)`), więc łatwo dodać kolejne różnice lub poziomy :)
@@ -297,7 +296,7 @@ Podczas pracy nad projektem skupiłam się na poprawie funkcjonalności i dział
   * Instalator Windows (.msi) zbudowany przez PyInstaller i WiX Toolset.
 
 
-🔄 Zmiana koncepcji
+### Zmiana koncepcji
 
 W trakcie pracy nad projektem pojawił się nowy pomysł na oprawę wizualną gry. Pierwszy plan zakładał kolorowe, kreskówkowe ikonki jako nagrody. Wraz z kolejnymi levelami uznałam, że do zdjęć lepiej pasuje motyw podróży i poszukiwania skarbów: biurko odkrywcy z mapą i artefakt do zdobycia za każdy level.
 
@@ -305,42 +304,32 @@ Dlatego usunęłam grafiki, które nie pasowały już do nowej koncepcji. To by�
 
 
 
-🧩 5. Dalszy rozwój:
+### 5. Dalszy rozwój:
 W wolnym czasie planuję:
 
 * Dodać kolejne levele z nowymi parami zdjęć.
-
-* Zapisywać najlepszy czas do pliku.
-
 * Dodać przycisk „Podpowiedź”.
 
 
-6. 💡 Co pokazuje ten projekt?
+### 💡 Co pokazuje ten projekt?
 Ten projekt jest świetnym przykładem połączenia:
 
 * Tkinter – do zarządzania oknami aplikacji
-
 * Pygame – do rysowania gry, obsługi kliknięć i muzyki w tle
-
 * Przetwarzania obrazów – do zaznaczania różnic
-
 * Debugowania geometrii GUI
-
 * Pakowania aplikacji Python do pliku .exe i instalatora Windows (.msi)
-
 * Tworzenia narzędzi pomocniczych (np. siatki nakładanej na obraz) wspierających proces tworzenia
 
 
 
-
-
-
-## 🎵 Źródła
+### 🎵 Źródła
 
 Muzyka: „Travel” – [AtlasAudio](https://pixabay.com/users/atlasaudio-54514918/), z [Pixabay](https://pixabay.com/music/) (ID utworu 576658), na [licencji Pixabay](https://pixabay.com/service/license/).
 
-<hr style="border:3px solid #AEC6CF;">
+Inspiracja: Inspiracja: Projekt powstał z inspiracji kursem Mariusza Krzysiaka [„Nauka Pythona poprzez tworzenie gier w Pygame Zero”](https://www.udemy.com/course/nauka-pythona-poprzez-tworzenie-gier-w-pygame-zero/). Wróciłam do niego w 2026 roku, a wiedzę o Tkinterze wykorzystałam w tej grze i w generatorze danych SAP Ariba.
 
+<hr style="border:3px solid #AEC6CF;">
 
 
 
