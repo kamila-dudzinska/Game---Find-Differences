@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+
+  <!-- UpgradeCode must stay the same in every next version -->
+  <Product Id="*"
+           Name="Find the Differences"
+           Manufacturer="Kamila Dudzinska"
+           Version="1.0.0.0"
+           UpgradeCode="dbceb7e7-d0db-46c7-b42c-8ef00b65b4e9"
+           Language="1033">
+
+    <Package InstallerVersion="500"
+             Compressed="yes"
+             InstallScope="perMachine" />
+
+    <!-- A newer version removes the older one during installation -->
+    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
+
+    <!-- Application icon -->
+    <Icon Id="AppIcon" SourceFile="game.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Folder selection during installation -->
+    <UIRef Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+
+    <!-- Directory structure -->
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="Find the Differences">
+          <Component Id="MainExecutable" Guid="a611d3ec-0d4b-41d8-8dd7-aa92b6373367">
+            <File Id="AppExe" Name="FindTheDifferences.exe" Source="..\dist\FindTheDifferences.exe" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+
+      <Directory Id="ProgramMenuFolder">
+        <Component Id="StartMenuShortcut" Guid="e6db7ac3-ef42-4cd1-aba1-fbb2086210df">
+          <Shortcut Id="StartMenuShortcutIcon"
+                    Name="Find the Differences"
+                    Description="Find the differences game"
+                    Target="[INSTALLFOLDER]FindTheDifferences.exe"
+                    Icon="AppIcon"
+                    WorkingDirectory="INSTALLFOLDER" />
+          <RegistryValue Root="HKCU" Key="Software\FindTheDifferences" Name="startmenu" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+
+      <Directory Id="DesktopFolder" Name="Desktop">
+        <Component Id="DesktopShortcut" Guid="c9b73aec-182a-4236-b9ba-4f82c01757d7">
+          <Shortcut Id="DesktopShortcutIcon"
+                    Name="Find the Differences"
+                    Description="Find the differences game"
+                    Target="[INSTALLFOLDER]FindTheDifferences.exe"
+                    Icon="AppIcon"
+                    WorkingDirectory="INSTALLFOLDER" />
+          <RegistryValue Root="HKCU" Key="Software\FindTheDifferences" Name="desktop" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </Directory>
+
+    <Feature Id="MainFeature" Title="Find the Differences" Level="1">
+      <ComponentRef Id="MainExecutable" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+  </Product>
+
+</Wix>
